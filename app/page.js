@@ -1,12 +1,11 @@
+import { Suspense } from "react";
 import ConfettiEffect from "./components/ConfettiEffect";
 import { getPublishedContentsCount } from "./lib/tabnews";
 import styles from "./page.module.css";
 
 const TABNEWS_URL = "https://www.tabnews.com.br";
 
-export default async function Home() {
-  const publishedContentsCount = await getPublishedContentsCount();
-
+export default function Home() {
   return (
     <main className={styles.main}>
       <ConfettiEffect />
@@ -23,16 +22,10 @@ export default async function Home() {
       </p>
 
       <p className={styles.stats}>
-        {publishedContentsCount === null ? (
-          "Não foi possível carregar o total de conteúdos agora."
-        ) : (
-          <>
-            <strong>
-              {publishedContentsCount.toLocaleString("pt-BR")}
-            </strong>{" "}
-            conteúdos publicados no TabNews
-          </>
-        )}
+        {/* Só o total espera a API; o resto da página é enviado na hora. */}
+        <Suspense fallback="Carregando o total de conteúdos...">
+          <PublishedContentsCount />
+        </Suspense>
       </p>
 
       <a
@@ -44,5 +37,20 @@ export default async function Home() {
         Acesse o TabNews oficial →
       </a>
     </main>
+  );
+}
+
+async function PublishedContentsCount() {
+  const publishedContentsCount = await getPublishedContentsCount();
+
+  if (publishedContentsCount === null) {
+    return "Não foi possível carregar o total de conteúdos agora.";
+  }
+
+  return (
+    <>
+      <strong>{publishedContentsCount.toLocaleString("pt-BR")}</strong>{" "}
+      conteúdos publicados no TabNews
+    </>
   );
 }
