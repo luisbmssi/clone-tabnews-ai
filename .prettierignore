@@ -1,0 +1,13 @@
+# O Prettier já ignora node_modules e o que está no .gitignore.
+
+# Build
+build
+
+# Arquivos gerados e mantidos por ferramentas
+package-lock.json
+skills-lock.json
+next-env.d.ts
+
+# Skills de terceiros
+.agents
+.claude

@@ -31,13 +31,17 @@ Orientações para agentes de IA (e pessoas) que trabalham neste repositório.
 
 ## Stack
 
-| Tecnologia | Versão   | Observação                        |
-| ---------- | -------- | --------------------------------- |
-| Node.js    | >= 20.9.0 | Mínimo exigido pelo Next.js 16    |
-| Next.js    | 16.5.3   | App Router (pasta `app/`)         |
-| React      | 19.3.1   |                                   |
-| React DOM  | 19.3.1   | Mesma versão do `react`           |
-| react-confetti | 6.4.0 | Animação de confete na página inicial |
+| Tecnologia             | Versão    | Observação                                                       |
+| ---------------------- | --------- | ---------------------------------------------------------------- |
+| Node.js                | >= 20.9.0 | Mínimo exigido pelo Next.js 16                                   |
+| Next.js                | 16.5.3    | App Router (pasta `app/`)                                        |
+| React                  | 19.3.1    |                                                                  |
+| React DOM              | 19.3.1    | Mesma versão do `react`                                          |
+| react-confetti         | 6.4.0     | Animação de confete na página inicial                            |
+| ESLint                 | 10.17.0   | Só em desenvolvimento; exige Node.js ^20.19.0, ^22.13.0 ou >= 24 |
+| eslint-config-next     | 16.5.3    | Mesma versão do `next`                                           |
+| Prettier               | 3.10.3    | Formatação do código, com a configuração padrão                  |
+| eslint-config-prettier | 10.2.0    | Desliga as regras do ESLint que conflitam com o Prettier         |
 
 ## Regra de versões (importante)
 
@@ -60,6 +64,10 @@ npm install      # instala as dependências
 npm run dev      # servidor de desenvolvimento (http://localhost:3000)
 npm run build    # build de produção (use para validar mudanças)
 npm run start    # sobe o build de produção
+npm run lint     # analisa o código com o ESLint
+npm run lint:fix # aplica as correções automáticas do ESLint
+npm run format   # formata os arquivos com o Prettier
+npm run format:check # só verifica a formatação, sem alterar nada
 ```
 
 ## Estrutura
@@ -90,5 +98,6 @@ app/
   - Ex.: `feat: add post listing page`, `fix(auth): handle expired session`, `build: upgrade next to 16.6.0`.
 
 ### Geral
+
 - Antes de considerar uma mudança pronta, rode `npm run build` e confira que passa sem erros.
 - Não commite segredos: arquivos `.env*.local` estão no `.gitignore`.
