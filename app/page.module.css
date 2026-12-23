@@ -1,0 +1,54 @@
+.main {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  padding: 2rem;
+  text-align: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2328;
+}
+
+.badge {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid #d0d7de;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: #59636e;
+}
+
+.title {
+  max-width: 40rem;
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  line-height: 1.2;
+}
+
+.description {
+  max-width: 36rem;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  color: #59636e;
+}
+
+.stats {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.stats strong {
+  font-size: 1.5rem;
+}
+
+.link {
+  color: #0969da;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

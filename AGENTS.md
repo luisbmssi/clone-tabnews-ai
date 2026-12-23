@@ -37,6 +37,7 @@ Orientações para agentes de IA (e pessoas) que trabalham neste repositório.
 | Next.js    | 16.5.3   | App Router (pasta `app/`)         |
 | React      | 19.3.1   |                                   |
 | React DOM  | 19.3.1   | Mesma versão do `react`           |
+| react-confetti | 6.4.0 | Animação de confete na página inicial |
 
 ## Regra de versões (importante)
 
@@ -65,8 +66,13 @@ npm run start    # sobe o build de produção
 
 ```
 app/
-  layout.js   # layout raiz (lang="pt-BR")
-  page.js     # página inicial (/)
+  layout.js            # layout raiz (lang="pt-BR")
+  page.js              # página inicial (/): página "em construção"
+  page.module.css      # estilos da página inicial
+  components/
+    ConfettiEffect.js  # confete ao carregar (Client Component)
+  lib/
+    tabnews.js         # acesso à API pública do TabNews
 ```
 
 ## Convenções
