@@ -9,10 +9,11 @@
     "lint": "eslint",
     "lint:fix": "eslint --fix",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=22.22.1"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -24,6 +25,15 @@
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
     "eslint-config-prettier": "10.2.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.1",
     "prettier": "3.10.3"
+  },
+  "lint-staged": {
+    "*.{js,jsx,mjs,cjs,ts,tsx}": [
+      "eslint --fix --max-warnings=0 --no-warn-ignored",
+      "prettier --write"
+    ],
+    "!(*.js|*.jsx|*.mjs|*.cjs|*.ts|*.tsx)": "prettier --write --ignore-unknown"
   }
 }

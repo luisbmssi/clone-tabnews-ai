@@ -31,17 +31,19 @@ Orientações para agentes de IA (e pessoas) que trabalham neste repositório.
 
 ## Stack
 
-| Tecnologia             | Versão    | Observação                                                       |
-| ---------------------- | --------- | ---------------------------------------------------------------- |
-| Node.js                | >= 20.9.0 | Mínimo exigido pelo Next.js 16                                   |
-| Next.js                | 16.5.3    | App Router (pasta `app/`)                                        |
-| React                  | 19.3.1    |                                                                  |
-| React DOM              | 19.3.1    | Mesma versão do `react`                                          |
-| react-confetti         | 6.4.0     | Animação de confete na página inicial                            |
-| ESLint                 | 10.17.0   | Só em desenvolvimento; exige Node.js ^20.19.0, ^22.13.0 ou >= 24 |
-| eslint-config-next     | 16.5.3    | Mesma versão do `next`                                           |
-| Prettier               | 3.10.3    | Formatação do código, com a configuração padrão                  |
-| eslint-config-prettier | 10.2.0    | Desliga as regras do ESLint que conflitam com o Prettier         |
+| Tecnologia             | Versão     | Observação                                                       |
+| ---------------------- | ---------- | ---------------------------------------------------------------- |
+| Node.js                | >= 22.22.1 | Mínimo exigido pelo lint-staged 17 (o Next.js 16 pede >= 20.9.0) |
+| Next.js                | 16.5.3     | App Router (pasta `app/`)                                        |
+| React                  | 19.3.1     |                                                                  |
+| React DOM              | 19.3.1     | Mesma versão do `react`                                          |
+| react-confetti         | 6.4.0      | Animação de confete na página inicial                            |
+| ESLint                 | 10.17.0    | Só em desenvolvimento; exige Node.js ^20.19.0, ^22.13.0 ou >= 24 |
+| eslint-config-next     | 16.5.3     | Mesma versão do `next`                                           |
+| Prettier               | 3.10.3     | Formatação do código, com a configuração padrão                  |
+| eslint-config-prettier | 10.2.0     | Desliga as regras do ESLint que conflitam com o Prettier         |
+| husky                  | 9.1.7      | Hooks do Git (pasta `.husky/`)                                   |
+| lint-staged            | 17.7.1     | Roda ESLint e Prettier nos arquivos do commit                    |
 
 ## Regra de versões (importante)
 
@@ -99,5 +101,6 @@ app/
 
 ### Geral
 
+- **Hook de pré-commit:** o Husky roda o `lint-staged` a cada `git commit`, só nos arquivos em stage. O ESLint (`--fix`) e o Prettier (`--write`) corrigem o que dá e incluem a correção no commit; erros ou avisos do ESLint que sobrarem, ou erros de sintaxe, cancelam o commit. Não pule o hook com `--no-verify`.
 - Antes de considerar uma mudança pronta, rode `npm run build` e confira que passa sem erros.
 - Não commite segredos: arquivos `.env*.local` estão no `.gitignore`.
