@@ -1,0 +1,48 @@
+name: Lint
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# Cancela a execução anterior quando chega um novo push no mesmo pull request.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Os hooks do Git não são necessários no CI.
+  HUSKY: 0
+
+jobs:
+  eslint:
+    name: ESLint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      # Avisos também reprovam, como no hook de pré-commit.
+      - run: npm run lint -- --max-warnings=0
+
+  prettier:
+    name: Prettier
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check

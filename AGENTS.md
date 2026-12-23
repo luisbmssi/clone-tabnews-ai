@@ -102,5 +102,6 @@ app/
 ### Geral
 
 - **Hook de pré-commit:** o Husky roda o `lint-staged` a cada `git commit`, só nos arquivos em stage. O ESLint (`--fix`) e o Prettier (`--write`) corrigem o que dá e incluem a correção no commit; erros ou avisos do ESLint que sobrarem, ou erros de sintaxe, cancelam o commit. Não pule o hook com `--no-verify`.
+- **CI:** o workflow `.github/workflows/lint.yml` roda o ESLint (avisos também reprovam) e o Prettier em todo pull request. As Actions também ficam com a versão exata (ex.: `actions/checkout@v7.0.1`).
 - Antes de considerar uma mudança pronta, rode `npm run build` e confira que passa sem erros.
 - Não commite segredos: arquivos `.env*.local` estão no `.gitignore`.
