@@ -1,0 +1,88 @@
+# AGENTS.md
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+---
+
+> Os blocos acima, entre os comentários `BEGIN:nextjs-*` e `END:nextjs-*`, são gerados e mantidos pelo `next dev`/`next build`.
+> Não edite nem remova esses blocos: o Next.js os recria. As regras do projeto ficam a partir daqui.
+
+Orientações para agentes de IA (e pessoas) que trabalham neste repositório.
+
+## Sobre o projeto
+
+**clone-tabnews-ai** é um clone do [TabNews](https://www.tabnews.com.br), feito com Next.js.
+
+## Stack
+
+| Tecnologia | Versão   | Observação                        |
+| ---------- | -------- | --------------------------------- |
+| Node.js    | >= 20.9.0 | Mínimo exigido pelo Next.js 16    |
+| Next.js    | 16.5.3   | App Router (pasta `app/`)         |
+| React      | 19.3.1   |                                   |
+| React DOM  | 19.3.1   | Mesma versão do `react`           |
+
+## Regra de versões (importante)
+
+- **Todas as dependências ficam com a versão exata** no `package.json`: nada de `^` ou `~`.
+- O `.npmrc` tem `save-exact=true`, então o `npm install <pacote>` já salva a versão fixa.
+- O `package-lock.json` **deve ser commitado**.
+- **Não atualize dependências por conta própria**, nem mesmo quando o Next.js exibir um lembrete de upgrade (bloco `nextjs-agent-upgrade` acima). Avise o usuário e espere a decisão dele.
+- Atualização de versão é uma tarefa separada e feita de propósito:
+  1. Rodar `npm outdated` para ver o que mudou.
+  2. Ler o changelog e o guia de upgrade (no caso do Next.js: https://nextjs.org/docs/app/guides/upgrading).
+  3. Verificar se há breaking changes e se as `peerDependencies` continuam compatíveis (ex.: `next` × `react`/`react-dom`).
+  4. Atualizar para uma versão exata (`npm install next@X.Y.Z`), rodar `npm run build` e testar.
+  5. Atualizar a tabela de versões deste arquivo.
+- Use sempre versões estáveis (`latest` no npm). Evite `canary`, `rc`, `beta` e `preview`.
+
+## Comandos
+
+```bash
+npm install      # instala as dependências
+npm run dev      # servidor de desenvolvimento (http://localhost:3000)
+npm run build    # build de produção (use para validar mudanças)
+npm run start    # sobe o build de produção
+```
+
+## Estrutura
+
+```
+app/
+  layout.js   # layout raiz (lang="pt-BR")
+  page.js     # página inicial (/)
+```
+
+## Convenções
+
+### Idioma
+
+- **Inglês** para tudo que é código e estrutura: nomes de pastas, arquivos, funções (inclusive auxiliares), variáveis, componentes, rotas e afins.
+  - Ex.: `app/posts/page.js`, `getUserPosts()`, `const publishedAt`, `<PostCard />`.
+- **Português (Brasil)** para o que é texto: conteúdo da interface, mensagens de erro exibidas ao usuário e documentação.
+  - Ex.: `<h1>Publicações recentes</h1>`, `"Usuário não encontrado."`.
+- **Comentários no código:** em português.
+- **Mensagens de commit:** em inglês, seguindo [Conventional Commits](https://www.conventionalcommits.org/).
+  - Formato: `<type>(<scope opcional>): <descrição no imperativo, minúscula, sem ponto final>`
+  - Tipos comuns: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `build`, `ci`, `chore`.
+  - Ex.: `feat: add post listing page`, `fix(auth): handle expired session`, `build: upgrade next to 16.6.0`.
+
+### Geral
+- Antes de considerar uma mudança pronta, rode `npm run build` e confira que passa sem erros.
+- Não commite segredos: arquivos `.env*.local` estão no `.gitignore`.
