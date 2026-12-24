@@ -31,19 +31,20 @@ Orientações para agentes de IA (e pessoas) que trabalham neste repositório.
 
 ## Stack
 
-| Tecnologia             | Versão     | Observação                                                       |
-| ---------------------- | ---------- | ---------------------------------------------------------------- |
-| Node.js                | >= 22.22.1 | Mínimo exigido pelo lint-staged 17 (o Next.js 16 pede >= 20.9.0) |
-| Next.js                | 16.5.3     | App Router (pasta `app/`)                                        |
-| React                  | 19.3.1     |                                                                  |
-| React DOM              | 19.3.1     | Mesma versão do `react`                                          |
-| react-confetti         | 6.4.0      | Animação de confete na página inicial                            |
-| ESLint                 | 10.17.0    | Só em desenvolvimento; exige Node.js ^20.19.0, ^22.13.0 ou >= 24 |
-| eslint-config-next     | 16.5.3     | Mesma versão do `next`                                           |
-| Prettier               | 3.10.3     | Formatação do código, com a configuração padrão                  |
-| eslint-config-prettier | 10.2.0     | Desliga as regras do ESLint que conflitam com o Prettier         |
-| husky                  | 9.1.7      | Hooks do Git (pasta `.husky/`)                                   |
-| lint-staged            | 17.7.1     | Roda ESLint e Prettier nos arquivos do commit                    |
+| Tecnologia             | Versão     | Observação                                                        |
+| ---------------------- | ---------- | ----------------------------------------------------------------- |
+| Node.js                | >= 22.22.1 | Mínimo exigido pelo lint-staged 17 (o Next.js 16 pede >= 20.9.0)  |
+| Next.js                | 16.5.3     | App Router (pasta `app/`)                                         |
+| React                  | 19.3.1     |                                                                   |
+| React DOM              | 19.3.1     | Mesma versão do `react`                                           |
+| react-confetti         | 6.4.0      | Animação de confete na página inicial                             |
+| ESLint                 | 10.17.0    | Só em desenvolvimento; exige Node.js ^20.19.0, ^22.13.0 ou >= 24  |
+| eslint-config-next     | 16.5.3     | Mesma versão do `next`                                            |
+| Prettier               | 3.10.3     | Formatação do código, com a configuração padrão                   |
+| eslint-config-prettier | 10.2.0     | Desliga as regras do ESLint que conflitam com o Prettier          |
+| husky                  | 9.1.7      | Hooks do Git (pasta `.husky/`)                                    |
+| lint-staged            | 17.7.1     | Roda ESLint e Prettier nos arquivos do commit                     |
+| vitest                 | 5.1.2      | Testes (pasta `tests/`); exige Node.js ^22.12.0, ^24.0.0 ou >= 26 |
 
 ## Regra de versões (importante)
 
@@ -66,6 +67,7 @@ npm install      # instala as dependências
 npm run dev      # servidor de desenvolvimento (http://localhost:3000)
 npm run build    # build de produção (use para validar mudanças)
 npm run start    # sobe o build de produção
+npm test         # faz o build, sobe o servidor, roda os testes (Vitest) e desliga o servidor
 npm run lint     # analisa o código com o ESLint
 npm run lint:fix # aplica as correções automáticas do ESLint
 npm run format   # formata os arquivos com o Prettier
@@ -83,6 +85,10 @@ app/
     ConfettiEffect.js  # confete ao carregar (Client Component)
   lib/
     tabnews.js         # acesso à API pública do TabNews
+tests/
+  pages.test.js        # testes das páginas, contra o build de produção
+  setup/
+    server.js          # sobe e desliga o servidor usado nos testes
 ```
 
 ## Convenções
@@ -102,6 +108,6 @@ app/
 ### Geral
 
 - **Hook de pré-commit:** o Husky roda o `lint-staged` a cada `git commit`, só nos arquivos em stage. O ESLint (`--fix`) e o Prettier (`--write`) corrigem o que dá e incluem a correção no commit; erros ou avisos do ESLint que sobrarem, ou erros de sintaxe, cancelam o commit. Não pule o hook com `--no-verify`.
-- **CI:** o workflow `.github/workflows/lint.yml` roda o ESLint (avisos também reprovam) e o Prettier em todo pull request. As Actions também ficam com a versão exata (ex.: `actions/checkout@v7.0.1`).
+- **CI:** o workflow `.github/workflows/lint.yml` roda o ESLint (avisos também reprovam) e o Prettier em todo pull request, e o `.github/workflows/test.yml` roda o `npm test`. As Actions também ficam com a versão exata (ex.: `actions/checkout@v7.0.1`).
 - Antes de considerar uma mudança pronta, rode `npm run build` e confira que passa sem erros.
 - Não commite segredos: arquivos `.env*.local` estão no `.gitignore`.
