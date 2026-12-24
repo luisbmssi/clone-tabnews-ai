@@ -10,7 +10,7 @@ export default function Home() {
     <main className={styles.main}>
       <ConfettiEffect />
 
-      <span className={styles.badge}>🚧 Em construção</span>
+      <span className={styles.badge}>🚧 Quebrada de propósito</span>
 
       <h1 className={styles.title}>
         Estamos neste exato momento reconstruindo o TabNews
